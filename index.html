@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Joans Beauty Cloths | Full Portal</title>
+    <style>
+        :root { 
+            --navy: #2c3e50; 
+            --gold: #d4af37; 
+            --opay-green: #00d085; 
+            --light: #fcf8f7; 
+            --white: #ffffff; 
+        }
+        
+        body { 
+            margin: 0; 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background: var(--light); 
+            color: #333;
+        }
+
+        /* Navigation */
+        nav { 
+            background: var(--navy); 
+            color: white; 
+            padding: 15px 20px; 
+            text-align: center;
+            border-bottom: 5px solid var(--gold);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .container { max-width: 600px; margin: 20px auto; padding: 0 15px; }
+        
+        .card { 
+            background: var(--white); 
+            padding: 25px; 
+            border-radius: 15px; 
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08); 
+            margin-bottom: 25px; 
+        }
+
+        h2, h3 { color: var(--navy); margin-top: 0; }
+        .gold-text { color: var(--gold); }
+
+        /* Form Inputs */
+        label { display: block; font-size: 0.85rem; font-weight: bold; margin-bottom: 5px; color: #555; }
+        input, select { 
+            width: 100%; padding: 12px; margin-bottom: 15px; border: 1px solid #ddd; border-radius: 8px; box-sizing: border-box; 
+        }
+
+        .btn { 
+            width: 100%; padding: 15px; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; transition: 0.3s; text-transform: uppercase;
+        }
+        .btn-gold { background: var(--gold); color: white; }
+        .btn-opay { background: var(--opay-green); color: white; }
+
+        /* Measurement Grid */
+        .measure-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+
+        /* OPay Box Style */
+        .opay-card {
+            background: #f0fff9;
+            border-radius: 12px;
+            padding: 20px;
+            border: 1px solid #00d085;
+            margin: 15px 0;
+        }
+
+        /* WhatsApp Button */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #25d366;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 2000;
+        }
+
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+<nav>
+    <h1 style="margin: 0; font-size: 1.2rem; letter-spacing: 2px;">JOANS BEAUTY CLOTHS</h1>
+</nav>
+
+<div class="container">
+
+    <!-- PAGE 1: LOGIN SECTION -->
+    <div id="loginPage" class="card">
+        <h2 style="text-align: center;">Client Login</h2>
+        <p style="text-align: center; color: #777;">Enter details to access your dashboard</p>
+        <input type="email" id="userEmail" placeholder="Email Address">
+        <input type="password" placeholder="Password">
+        <button class="btn btn-gold" onclick="showDashboard()">Enter Dashboard</button>
+    </div>
+
+    <!-- PAGE 2: DASHBOARD (HIDDEN UNTIL LOGIN) -->
+    <div id="dashboardPage" class="hidden">
+        
+        <!-- Welcome Message -->
+        <div style="text-align: center; margin-bottom: 20px;">
+            <h2 id="welcomeMsg">Welcome!</h2>
+            <button onclick="location.reload()" style="background: none; border: none; color: var(--gold); cursor: pointer; font-weight: bold;">Logout</button>
+        </div>
+
+        <!-- Measurements -->
+        <div class="card">
+            <h3>My Measurements (Inches)</h3>
+            <div class="measure-grid">
+                <div><label>Bust</label><input type="number" placeholder="0.0"></div>
+                <div><label>Waist</label><input type="number" placeholder="0.0"></div>
+                <div><label>Hips</label><input type="number" placeholder="0.0"></div>
+                <div><label>Full Length</label><input type="number" placeholder="0.0"></div>
+            </div>
+            <button class="btn btn-gold" onclick="alert('Measurements Saved Locally!')">Save Sizes</button>
+        </div>
+
+        <!-- Fabric Estimator -->
+        <div class="card" style="background: var(--navy); color: white;">
+            <h3 style="color: var(--gold);">Fabric Estimator</h3>
+            <label style="color: #bbb;">Select Garment</label>
+            <select id="fabricSelect">
+                <option value="2.5">Simple Short Dress (2.5m)</option>
+                <option value="4.5">Luxury Long Gown (4.5m)</option>
+                <option value="2.0">Trousers / Pants (2.0m)</option>
+                <option value="3.5">Two-Piece Suit (3.5m)</option>
+            </select>
+            <button class="btn btn-gold" onclick="calcFabric()">Calculate Meters</button>
+            <p id="result" style="text-align: center; font-weight: bold; margin-top: 15px; color: var(--gold); font-size: 1.2rem;"></p>
+        </div>
+
+        <a href="payment.html" style="display: block; text-align: center; background: #d4af37; color: white; padding: 15px; border-radius: 10px; text-decoration: none; font-weight: bold; margin-top: 20px;">
+    Go to Payment Section
+</a>
+
+
+       
+    </div>
+</div>
+
+<!-- WhatsApp Floating Button -->
+<a href="https://wa.me/+234l7045964068?text=Hello%20Joans%20Beauty!%20I%20want%20to%20place%20an%20order." target="_blank" class="whatsapp-float">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="white"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.438 9.888-9.886.002-5.447-4.438-9.884-9.885-9.884-5.447 0-9.884 4.437-9.884 9.883 0 2.125.569 3.757 1.584 5.488l-1.121 4.094 4.201-1.101z"/></svg>
+    <span>Chat with Joan</span>
+</a>
+
+
+<script>
+    function showDashboard() {
+        const email = document.getElementById('userEmail').value;
+        if(email === "") {
+            alert("Please enter your email first!");
+            return;
+        }
+        document.getElementById('loginPage').classList.add('hidden');
+        document.getElementById('dashboardPage').classList.remove('hidden');
+        document.getElementById('welcomeMsg').innerText = "Hello, " + email;
+    }
+
+    function calcFabric() {
+        const meters = document.getElementById('fabricSelect').value;
+        document.getElementById('result').innerText = "Estimated: " + meters + " Meters Needed";
+    }
+
+    function copyAccount() {
+        const acc = document.getElementById('accNum').innerText;
+        navigator.clipboard.writeText(acc);
+        alert("Account number copied!");
+    }
+</script>
+
+</body>
+</html>
